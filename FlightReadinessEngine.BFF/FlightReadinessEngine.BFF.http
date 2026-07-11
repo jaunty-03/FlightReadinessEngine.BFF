@@ -1,0 +1,260 @@
+@FlightReadinessEngine.BFF_HostAddress = https://localhost:7042
+
+###
+# Health Check
+GET {{FlightReadinessEngine.BFF_HostAddress}}/api/readiness/health
+
+###
+# Get Query Examples
+GET {{FlightReadinessEngine.BFF_HostAddress}}/api/readiness/examples
+
+###############################################
+# NEW SAMPLE QUERIES FROM IMAGE
+###############################################
+
+###
+# Sample 1: Is flight AI-102 on tomorrow 10:00 AM departure ready?
+POST {{FlightReadinessEngine.BFF_HostAddress}}/api/readiness/query
+Content-Type: application/json
+
+{
+  "userQuery": "Is flight AI-102 on tomorrow 10:00 AM departure ready?"
+}
+
+###
+# Sample 2: Which aircraft have pending critical maintenance?
+POST {{FlightReadinessEngine.BFF_HostAddress}}/api/readiness/query
+Content-Type: application/json
+
+{
+  "userQuery": "Which aircraft have pending critical maintenance?"
+}
+
+###
+# Sample 3: Is the assigned crew for flight AI-102 compliant?
+POST {{FlightReadinessEngine.BFF_HostAddress}}/api/readiness/query
+Content-Type: application/json
+
+{
+  "userQuery": "Is the assigned crew for flight AI-102 compliant?"
+}
+
+###
+# Sample 4: What is the fuel plan vs uplift for flight AI-102?
+POST {{FlightReadinessEngine.BFF_HostAddress}}/api/readiness/query
+Content-Type: application/json
+
+{
+  "userQuery": "What is the fuel plan vs uplift for flight AI-102?"
+}
+
+###
+# Sample 5: Show all readiness blockers for today
+POST {{FlightReadinessEngine.BFF_HostAddress}}/api/readiness/query
+Content-Type: application/json
+
+{
+  "userQuery": "Show all readiness blockers for today."
+}
+
+###
+# Sample 6: What-if we change aircraft for flight AI-102?
+POST {{FlightReadinessEngine.BFF_HostAddress}}/api/readiness/query
+Content-Type: application/json
+
+{
+  "userQuery": "What-if we change aircraft for flight AI-102?"
+}
+
+###
+# Sample 7: Give me readiness summary for next 6 hours
+POST {{FlightReadinessEngine.BFF_HostAddress}}/api/readiness/query
+Content-Type: application/json
+
+{
+  "userQuery": "Give me readiness summary for next 6 hours."
+}
+
+###############################################
+# ORIGINAL TEST CASES
+###############################################
+
+###
+# Test 1: Comprehensive Readiness Query
+POST {{FlightReadinessEngine.BFF_HostAddress}}/api/readiness/query
+Content-Type: application/json
+
+{
+  "userQuery": "Is flight AA-123 ready?"
+}
+
+###
+# Test 2: Crew Readiness Query
+POST {{FlightReadinessEngine.BFF_HostAddress}}/api/readiness/query
+Content-Type: application/json
+
+{
+  "userQuery": "Check crew status for AI-101"
+}
+
+###
+# Test 3: Fuel Readiness Query
+POST {{FlightReadinessEngine.BFF_HostAddress}}/api/readiness/query
+Content-Type: application/json
+
+{
+  "userQuery": "Do we have enough fuel for FL-456?"
+}
+
+###
+# Test 4: Flight Planning Query
+POST {{FlightReadinessEngine.BFF_HostAddress}}/api/readiness/query
+Content-Type: application/json
+
+{
+  "userQuery": "What's the weather route for UA-789?"
+}
+
+###
+# Test 5: Ground Operations Query
+POST {{FlightReadinessEngine.BFF_HostAddress}}/api/readiness/query
+Content-Type: application/json
+
+{
+  "userQuery": "Are ground operations ready for DL-321?"
+}
+
+###
+# Test 6: Maintenance Readiness Query
+POST {{FlightReadinessEngine.BFF_HostAddress}}/api/readiness/query
+Content-Type: application/json
+
+{
+  "userQuery": "Check maintenance for SW-555"
+}
+
+###
+# Test 7: Multiple Flight IDs
+POST {{FlightReadinessEngine.BFF_HostAddress}}/api/readiness/query
+Content-Type: application/json
+
+{
+  "userQuery": "Compare readiness for AA-123, AI-456, and FL-789"
+}
+
+###
+# Test 8: Crew Sync Agent
+POST {{FlightReadinessEngine.BFF_HostAddress}}/api/readiness/query
+Content-Type: application/json
+
+{
+  "userQuery": "Sync crew updates"
+}
+
+###
+# Test 9: Different Flight ID Format
+POST {{FlightReadinessEngine.BFF_HostAddress}}/api/readiness/query
+Content-Type: application/json
+
+{
+  "userQuery": "Is AI101 ready for departure?"
+}
+
+###
+# Test 10: Natural Language - Pilot Query
+POST {{FlightReadinessEngine.BFF_HostAddress}}/api/readiness/query
+Content-Type: application/json
+
+{
+  "userQuery": "Are the pilots ready for flight AA-123?"
+}
+
+###
+# Test 11: Natural Language - Engine Query
+POST {{FlightReadinessEngine.BFF_HostAddress}}/api/readiness/query
+Content-Type: application/json
+
+{
+  "userQuery": "Check the engine status for AI-101"
+}
+
+###
+# Test 12: Natural Language - Dispatch Query
+POST {{FlightReadinessEngine.BFF_HostAddress}}/api/readiness/query
+Content-Type: application/json
+
+{
+  "userQuery": "Can we dispatch flight FL-456?"
+}
+
+###
+# Test 13: Invalid Query - No Flight ID
+POST {{FlightReadinessEngine.BFF_HostAddress}}/api/readiness/query
+Content-Type: application/json
+
+{
+  "userQuery": "What's the weather?"
+}
+
+###
+# Test 14: Invalid Request - Empty Query
+POST {{FlightReadinessEngine.BFF_HostAddress}}/api/readiness/query
+Content-Type: application/json
+
+{
+  "userQuery": ""
+}
+
+###
+# Test 15: Natural Language - Gate Query
+POST {{FlightReadinessEngine.BFF_HostAddress}}/api/readiness/query
+Content-Type: application/json
+
+{
+  "userQuery": "Is the gate ready for boarding flight UA-321?"
+}
+
+###
+# Test 16: Natural Language - Baggage Query
+POST {{FlightReadinessEngine.BFF_HostAddress}}/api/readiness/query
+Content-Type: application/json
+
+{
+  "userQuery": "How's the baggage loading for DL-555?"
+}
+
+###
+# Test 17: Natural Language - ATC Clearance
+POST {{FlightReadinessEngine.BFF_HostAddress}}/api/readiness/query
+Content-Type: application/json
+
+{
+  "userQuery": "Do we have ATC clearance for AA-123?"
+}
+
+###
+# Test 18: Natural Language - Refuel Query
+POST {{FlightReadinessEngine.BFF_HostAddress}}/api/readiness/query
+Content-Type: application/json
+
+{
+  "userQuery": "Has AI-101 been refueled?"
+}
+
+###
+# Test 19: Natural Language - Rest Hours Query
+POST {{FlightReadinessEngine.BFF_HostAddress}}/api/readiness/query
+Content-Type: application/json
+
+{
+  "userQuery": "Check crew rest hours for FL-789"
+}
+
+###
+# Test 20: Natural Language - Complete Status
+POST {{FlightReadinessEngine.BFF_HostAddress}}/api/readiness/query
+Content-Type: application/json
+
+{
+  "userQuery": "Give me the complete status for flight AA-123"
+}
